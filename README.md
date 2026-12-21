@@ -1,18 +1,17 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
 # linux-distro-prefix
 
 [![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/linux-distro-prefix) [![KDE Eco](https://img.shields.io/badge/KDE%20Eco-certified-brightgreen?logo=kde&logoColor=white&style=flat-square)](https://eco.kde.org/) [![Blue Angel](https://img.shields.io/badge/Blue%20Angel-DE--UZ%20215-0055a4?style=flat-square)](https://www.blauer-engel.de/en/certification/criteria)
 
-
-
 <!-- AI:start:what-it-does -->
-_Description pending._
+A distribution-agnostic Prefix construction engine. Each supported target distribution must construct and produce its own Prefix through a distro-native adapter for bootstrap, package management, repositories, ABI, filesystem layout, and lifecycle. Gentoo Prefix/Portage is an optional adapter, not the common implementation.
 <!-- AI:end:what-it-does -->
 
 ## Architecture
 
 <!-- AI:start:architecture -->
-_Architecture documentation pending._
+See [docs/architecture.md](docs/architecture.md) and [docs/adapter-matrix.md](docs/adapter-matrix.md).
+
+**Current implementation warning:** the existing build.sh is still a legacy Gentoo Prefix builder. Its --distro value selects a Stage3 base, but the script always runs Gentoo's bootstrap-prefix.sh and Portage. It does not yet construct native Prefix environments for Debian, Ubuntu, Devuan, Arch, Fedora, Alpine, Void, or openSUSE. Do not treat the advertised distro list as implemented Prefix support.
 <!-- AI:end:architecture -->
 
 ## Install
@@ -81,12 +80,9 @@ This repo uses automated accessibility auditing via `check-accessibility.yml`.
 Checks include: CODEOWNERS ownership coverage, README screen-reader compatibility,
 WCAG 2.1 AA HTML compliance, audio overview (espeak-ng), and Braille output (liblouis).
 
-
-
-
 Run the [Check Accessibility](https://github.com/Interested-Deving-1896/linux-distro-prefix/actions/workflows/check-accessibility.yml)
 workflow to generate the first report and accessibility artifacts.
-See the [W3C Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/)
+See the [W3C Web Content Accessibility Guidelines](https://www.w3.org/WAI/standards-guidelines/wcag/)
 for the underlying accessibility reference.
 <!-- AI:end:accessibility -->
 
